@@ -1,4 +1,5 @@
-import { useReducer, useEffect } from 'react'
+import { useReducer, useEffect, useContext } from 'react'
+import { RoleContext } from '../context/RoleContext'
 import Header from '../components/Header'
 import Board from '../components/Board'
 import startCandidates from '../data/Candidates'
@@ -22,6 +23,7 @@ const loadCandidates = () => {
 
 function Home() {
     const [candidates, dispatch] = useReducer(reducer, null, loadCandidates)
+    const { role } = useContext(RoleContext)
 
     useEffect(() => {
         localStorage.setItem('candidates', JSON.stringify(candidates))
@@ -34,6 +36,9 @@ function Home() {
     return (
         <div className="app">
             <Header />
+            {role === 'Job seeker' && (
+                <p className="info-text">Only companies can move candidates.</p>
+            )}
             <Board candidates={candidates} onMove={moveCandidate} />
         </div>
     )

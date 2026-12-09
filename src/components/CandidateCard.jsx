@@ -1,11 +1,14 @@
-import React from 'react'
-
+import { useContext } from 'react'
+import { RoleContext } from '../context/RoleContext'
 
 function CandidateCard({ candidate }) {
+    const { role } = useContext(RoleContext)
+    const canDrag = role === 'Company'
+
     return (
         <div
-            className="candidate-card"
-            draggable
+            className={canDrag ? 'candidate-card' : 'candidate-card locked'}
+            draggable={canDrag}
             onDragStart={(e) => e.dataTransfer.setData('text', candidate.id)}
         >
             <div className="candidate-header">
