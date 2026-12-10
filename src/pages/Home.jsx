@@ -2,6 +2,7 @@ import { useReducer, useEffect, useContext } from 'react'
 import { RoleContext } from '../context/RoleContext'
 import Header from '../components/Header'
 import Board from '../components/Board'
+import SignupForm from '../components/SignupForm'
 import startCandidates from '../data/Candidates'
 
 const reducer = (candidates, action) => {
@@ -9,6 +10,9 @@ const reducer = (candidates, action) => {
         return candidates.map(c =>
             c.id === action.id ? { ...c, column: action.column } : c
         )
+    }
+    if (action.type === 'add') {
+        return [...candidates, action.candidate]
     }
     return candidates
 }
@@ -33,11 +37,18 @@ function Home() {
         dispatch({ type: 'move', id: id, column: column })
     }
 
+    const addCandidate = (candidate) => {
+        dispatch({ type: 'add', candidate: candidate })
+    }
+
     return (
         <div className="app">
             <Header />
             {role === 'Job seeker' && (
-                <p className="info-text">Only companies can move candidates.</p>
+                <>
+                    <p className="info-text">Only companies can move candidates.</p>
+                    <SignupForm onAdd={addCandidate} />
+                </>
             )}
             <Board candidates={candidates} onMove={moveCandidate} />
         </div>
