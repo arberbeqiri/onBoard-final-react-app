@@ -1,8 +1,9 @@
-import { useReducer, useEffect, useContext } from 'react'
+import { useReducer, useEffect, useContext, useState } from 'react'
 import { RoleContext } from '../context/RoleContext'
 import Header from '../components/Header'
 import Board from '../components/Board'
 import SignupForm from '../components/SignupForm'
+import SearchBar from '../components/SearchBar'
 import startCandidates from '../data/Candidates'
 
 const reducer = (candidates, action) => {
@@ -28,6 +29,7 @@ const loadCandidates = () => {
 function Home() {
     const [candidates, dispatch] = useReducer(reducer, null, loadCandidates)
     const { role } = useContext(RoleContext)
+    const [search, setSearch] = useState('')
 
     useEffect(() => {
         localStorage.setItem('candidates', JSON.stringify(candidates))
@@ -41,6 +43,12 @@ function Home() {
         dispatch({ type: 'add', candidate: candidate })
     }
 
+    const text = search.toLowerCase()
+    const shownCandidates = candidates.filter(c =>
+        c.name.toLowerCase().includes(text) ||
+        c.skills.toLowerCase().includes(text)
+    )
+
     return (
         <div className="app">
             <Header />
@@ -50,7 +58,8 @@ function Home() {
                     <SignupForm onAdd={addCandidate} />
                 </>
             )}
-            <Board candidates={candidates} onMove={moveCandidate} />
+            <SearchBar search={search} onSearch={setSearch} />
+            <Board candidates={shownCandidates} onMove={moveCandidate} />
         </div>
     )
 }
