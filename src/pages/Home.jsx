@@ -30,6 +30,7 @@ function Home() {
     const [candidates, dispatch] = useReducer(reducer, null, loadCandidates)
     const { role } = useContext(RoleContext)
     const [search, setSearch] = useState('')
+    const [onlyDiploma, setOnlyDiploma] = useState(false)
 
     useEffect(() => {
         localStorage.setItem('candidates', JSON.stringify(candidates))
@@ -44,10 +45,14 @@ function Home() {
     }
 
     const text = search.toLowerCase()
-    const shownCandidates = candidates.filter(c =>
+    let shownCandidates = candidates.filter(c =>
         c.name.toLowerCase().includes(text) ||
         c.skills.toLowerCase().includes(text)
     )
+
+    if (onlyDiploma) {
+        shownCandidates = shownCandidates.filter(c => c.diploma === true)
+    }
 
     return (
         <div className="app">
@@ -58,7 +63,12 @@ function Home() {
                     <SignupForm onAdd={addCandidate} />
                 </>
             )}
-            <SearchBar search={search} onSearch={setSearch} />
+            <SearchBar
+                search={search}
+                onSearch={setSearch}
+                onlyDiploma={onlyDiploma}
+                onDiplomaChange={setOnlyDiploma}
+            />
             <Board candidates={shownCandidates} onMove={moveCandidate} />
         </div>
     )

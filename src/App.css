@@ -221,6 +221,10 @@ body {
 
 .search-bar {
   margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
 }
 
 .search-bar input {
@@ -231,4 +235,16 @@ body {
   border-radius: 10px;
   font-size: 14px;
   background-color: white;
+}
+
+.search-bar .checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.search-bar .checkbox input {
+  width: 18px;
+  height: 18px;
 }
