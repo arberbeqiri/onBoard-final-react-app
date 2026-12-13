@@ -248,3 +248,11 @@ body {
   width: 18px;
   height: 18px;
 }
+
+.search-bar select {
+  padding: 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  font-size: 14px;
+  background-color: white;
+}

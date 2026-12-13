@@ -30,6 +30,7 @@ function Home() {
     const [candidates, dispatch] = useReducer(reducer, null, loadCandidates)
     const { role } = useContext(RoleContext)
     const [search, setSearch] = useState('')
+    const [school, setSchool] = useState('All')
     const [onlyDiploma, setOnlyDiploma] = useState(false)
 
     useEffect(() => {
@@ -50,6 +51,10 @@ function Home() {
         c.skills.toLowerCase().includes(text)
     )
 
+    if (school !== 'All') {
+        shownCandidates = shownCandidates.filter(c => c.school === school)
+    }
+
     if (onlyDiploma) {
         shownCandidates = shownCandidates.filter(c => c.diploma === true)
     }
@@ -66,6 +71,8 @@ function Home() {
             <SearchBar
                 search={search}
                 onSearch={setSearch}
+                school={school}
+                onSchoolChange={setSchool}
                 onlyDiploma={onlyDiploma}
                 onDiplomaChange={setOnlyDiploma}
             />
