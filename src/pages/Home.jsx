@@ -45,6 +45,12 @@ function Home() {
         dispatch({ type: 'add', candidate: candidate })
     }
 
+    const clearFilters = () => {
+        setSearch('')
+        setSchool('All')
+        setOnlyDiploma(false)
+    }
+
     const text = search.toLowerCase()
     let shownCandidates = candidates.filter(c =>
         c.name.toLowerCase().includes(text) ||
@@ -75,6 +81,7 @@ function Home() {
                 onSchoolChange={setSchool}
                 onlyDiploma={onlyDiploma}
                 onDiplomaChange={setOnlyDiploma}
+                onClear={clearFilters}
             />
             <Board candidates={shownCandidates} onMove={moveCandidate} />
         </div>
