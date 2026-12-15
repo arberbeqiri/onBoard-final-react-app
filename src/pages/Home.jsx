@@ -83,6 +83,11 @@ function Home() {
                 onDiplomaChange={setOnlyDiploma}
                 onClear={clearFilters}
             />
+            {shownCandidates.length === 0 && (
+                <p className="mb-5 p-4 text-center text-sm text-gray-500 bg-white border border-gray-200 rounded-lg">
+                    No candidates found. Try another search or clear the filters.
+                </p>
+            )}
             <Board candidates={shownCandidates} onMove={moveCandidate} />
         </div>
     )
