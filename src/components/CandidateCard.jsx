@@ -1,8 +1,10 @@
 import { useContext } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { RoleContext } from '../context/RoleContext'
 
 function CandidateCard({ candidate }) {
     const { role } = useContext(RoleContext)
+    const navigate = useNavigate()
     const canDrag = role === 'Company'
 
     return (
@@ -10,6 +12,7 @@ function CandidateCard({ candidate }) {
             className={canDrag ? 'candidate-card' : 'candidate-card locked'}
             draggable={canDrag}
             onDragStart={(e) => e.dataTransfer.setData('text', candidate.id)}
+            onClick={() => navigate('/candidate/' + candidate.id)}
         >
             <div className="candidate-header">
                 <div className="avatar">{candidate.name.charAt(0)}</div>
