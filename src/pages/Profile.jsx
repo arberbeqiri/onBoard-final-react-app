@@ -45,10 +45,20 @@ function Profile() {
                     <div>
                         <h2 className="text-3xl font-bold">{candidate.name}</h2>
                         <p className="text-indigo-100">Job seeker</p>
+                        <p className="mt-2 text-sm text-indigo-100">
+                            {candidate.email || 'No email added'} · {candidate.phone || 'No phone added'}
+                        </p>
                     </div>
                 </div>
 
                 <div className="p-8">
+                    <h3 className="mb-3 pb-2 border-b border-gray-200 text-sm font-bold text-indigo-600 uppercase">
+                        About me
+                    </h3>
+                    <p className="mb-6 text-gray-700">
+                        {candidate.about || 'Nothing added yet.'}
+                    </p>
+
                     <h3 className="mb-3 pb-2 border-b border-gray-200 text-sm font-bold text-indigo-600 uppercase">
                         Education
                     </h3>

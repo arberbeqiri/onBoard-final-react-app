@@ -2,8 +2,11 @@ import { useState } from 'react'
 
 function SignupForm({ onAdd }) {
     const [name, setName] = useState('')
+    const [email, setEmail] = useState('')
+    const [phone, setPhone] = useState('')
     const [school, setSchool] = useState('High school')
     const [skills, setSkills] = useState('')
+    const [about, setAbout] = useState('')
     const [diploma, setDiploma] = useState(false)
     const [error, setError] = useState('')
 
@@ -18,6 +21,9 @@ function SignupForm({ onAdd }) {
         onAdd({
             id: Date.now(),
             name: name.trim(),
+            email: email.trim(),
+            phone: phone.trim(),
+            about: about.trim(),
             school: school,
             skills: skills.trim(),
             diploma: diploma,
@@ -25,8 +31,11 @@ function SignupForm({ onAdd }) {
         })
 
         setName('')
+        setEmail('')
+        setPhone('')
         setSchool('High school')
         setSkills('')
+        setAbout('')
         setDiploma(false)
         setError('')
     }
@@ -46,6 +55,26 @@ function SignupForm({ onAdd }) {
             </label>
 
             <label>
+                Email
+                <input
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="name@example.com"
+                />
+            </label>
+
+            <label>
+                Phone
+                <input
+                    type="tel"
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                    placeholder="044 123 456"
+                />
+            </label>
+
+            <label>
                 School you finished
                 <select value={school} onChange={(e) => setSchool(e.target.value)}>
                     <option value="Primary school">Primary school</option>
@@ -61,6 +90,17 @@ function SignupForm({ onAdd }) {
                     value={skills}
                     onChange={(e) => setSkills(e.target.value)}
                     placeholder="For example: Excel, driving, HTML"
+                />
+            </label>
+
+            <label>
+                About me
+                <textarea
+                    value={about}
+                    onChange={(e) => setAbout(e.target.value)}
+                    placeholder="A few words about you"
+                    rows="3"
+                    className="p-2.5 border border-gray-200 rounded-lg text-sm font-normal"
                 />
             </label>
 
