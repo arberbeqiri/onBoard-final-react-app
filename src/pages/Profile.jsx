@@ -17,7 +17,7 @@ function Profile() {
         return (
             <div className="app">
                 <Header />
-                <Link to="/" className="inline-block mb-5 text-sm font-bold text-indigo-600 hover:underline">
+                <Link to="/board" className="inline-block mb-5 text-sm font-bold text-indigo-600 hover:underline">
                     ← Back to the board
                 </Link>
                 <p className="p-4 text-center text-gray-500 bg-white border border-gray-200 rounded-lg">
@@ -33,7 +33,7 @@ function Profile() {
     return (
         <div className="app">
             <Header />
-            <Link to="/" className="inline-block mb-5 text-sm font-bold text-indigo-600 hover:underline">
+            <Link to="/board" className="inline-block mb-5 text-sm font-bold text-indigo-600 hover:underline">
                 ← Back to the board
             </Link>
 
