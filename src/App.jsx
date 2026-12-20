@@ -1,8 +1,11 @@
 import './App.css'
 import { Routes, Route } from 'react-router-dom'
 import Landing from './pages/Landing'
+import Register from './pages/Register'
+import Login from './pages/Login'
 import Home from './pages/Home'
 import Profile from './pages/Profile'
+import ProtectedPage from './components/ProtectedPage'
 import RoleProvider from './context/RoleContext'
 
 function App() {
@@ -10,8 +13,10 @@ function App() {
     <RoleProvider>
       <Routes>
         <Route path="/" element={<Landing />} />
-        <Route path="/board" element={<Home />} />
-        <Route path="/candidate/:id" element={<Profile />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/board" element={<ProtectedPage><Home /></ProtectedPage>} />
+        <Route path="/candidate/:id" element={<ProtectedPage><Profile /></ProtectedPage>} />
       </Routes>
     </RoleProvider>
   )
