@@ -1,27 +1,31 @@
 import { useContext } from 'react'
+import { Link } from 'react-router-dom'
 import { RoleContext } from '../context/RoleContext'
 
 function Header() {
     const { user, logout } = useContext(RoleContext)
 
     return (
-        <div className="header">
-            <div>
-                <p className="small-title">OnBoard</p>
-                <h1>Hiring Tracker</h1>
-                <p className="subtitle">find the right people for your company</p>
+        <header className="bg-white border-b border-slate-200">
+            <div className="max-w-6xl mx-auto px-5 py-3 flex items-center justify-between">
+                <Link to="/" className="text-xl font-bold text-slate-900">
+                    On<span className="text-emerald-700">Board</span>
+                </Link>
+
+                <div className="flex items-center gap-4 text-sm">
+                    <div className="hidden text-right sm:block">
+                        <p className="font-medium text-slate-900">{user.email}</p>
+                        <p className="text-slate-500">{user.role}</p>
+                    </div>
+                    <button
+                        onClick={logout}
+                        className="px-3 py-2 border border-slate-300 rounded-md font-medium text-slate-700 cursor-pointer hover:bg-slate-100"
+                    >
+                        Log out
+                    </button>
+                </div>
             </div>
-            <div className="p-4 bg-white rounded-xl text-sm">
-                <p className="font-bold">{user.email}</p>
-                <p className="mb-2 text-gray-500">{user.role}</p>
-                <button
-                    onClick={logout}
-                    className="font-bold text-indigo-600 cursor-pointer hover:underline"
-                >
-                    Log out
-                </button>
-            </div>
-        </div>
+        </header>
     )
 }
 

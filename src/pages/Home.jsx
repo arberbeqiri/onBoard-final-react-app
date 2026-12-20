@@ -66,29 +66,37 @@ function Home() {
     }
 
     return (
-        <div className="app">
+        <div className="min-h-screen bg-slate-50">
             <Header />
-            {role === 'Job seeker' && (
-                <>
-                    <p className="info-text">Only companies can move candidates.</p>
-                    <SignupForm onAdd={addCandidate} />
-                </>
-            )}
-            <SearchBar
-                search={search}
-                onSearch={setSearch}
-                school={school}
-                onSchoolChange={setSchool}
-                onlyDiploma={onlyDiploma}
-                onDiplomaChange={setOnlyDiploma}
-                onClear={clearFilters}
-            />
-            {shownCandidates.length === 0 && (
-                <p className="mb-5 p-4 text-center text-sm text-gray-500 bg-white border border-gray-200 rounded-lg">
-                    No candidates found. Try another search or clear the filters.
+            <main className="max-w-6xl mx-auto px-5 py-8">
+                {role === 'Job seeker' && <SignupForm onAdd={addCandidate} />}
+
+                <h1 className="text-2xl font-bold text-slate-900">Candidates</h1>
+                <p className="mb-5 text-sm text-slate-500">
+                    {role === 'Company'
+                        ? 'Drag a card to move someone to the next step. Click it to read the CV.'
+                        : 'Click a card to read the CV. Only companies can move candidates.'}
                 </p>
-            )}
-            <Board candidates={shownCandidates} onMove={moveCandidate} />
+
+                <SearchBar
+                    search={search}
+                    onSearch={setSearch}
+                    school={school}
+                    onSchoolChange={setSchool}
+                    onlyDiploma={onlyDiploma}
+                    onDiplomaChange={setOnlyDiploma}
+                    onClear={clearFilters}
+                />
+                <p className="mb-3 text-sm text-slate-500">
+                    Showing {shownCandidates.length} of {candidates.length} candidates
+                </p>
+                {shownCandidates.length === 0 && (
+                    <p className="mb-4 p-6 text-center text-sm text-slate-500 bg-white border border-slate-200 rounded-lg">
+                        No candidates found. Try another search or clear the filters.
+                    </p>
+                )}
+                <Board candidates={shownCandidates} onMove={moveCandidate} />
+            </main>
         </div>
     )
 }

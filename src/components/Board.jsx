@@ -4,7 +4,7 @@ const columns = ['Applied', 'Interview', 'Hired']
 
 function Board({ candidates, onMove }) {
     return (
-        <div className="board">
+        <div className="grid gap-4 md:grid-cols-3">
             {columns.map(column => (
                 <Column
                     key={column}

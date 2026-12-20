@@ -9,22 +9,19 @@ function CandidateCard({ candidate }) {
 
     return (
         <div
-            className={canDrag ? 'candidate-card' : 'candidate-card locked'}
+            className={
+                'p-4 bg-white border border-slate-200 rounded-md hover:border-slate-400 hover:shadow-sm ' +
+                (canDrag ? 'cursor-grab' : 'cursor-pointer')
+            }
             draggable={canDrag}
             onDragStart={(e) => e.dataTransfer.setData('text', candidate.id)}
             onClick={() => navigate('/candidate/' + candidate.id)}
         >
-            <div className="candidate-header">
-                <div className="avatar">{candidate.name.charAt(0)}</div>
-                <div>
-                    <h3>{candidate.name}</h3>
-                    <p>{candidate.school}</p>
-                </div>
-            </div>
-            <p className={candidate.diploma ? 'diploma-yes' : 'diploma-no'}>
-                {candidate.diploma ? 'Has diploma' : 'No diploma'}
+            <h3 className="font-semibold text-slate-900">{candidate.name}</h3>
+            <p className="mb-3 text-sm text-slate-500">
+                {candidate.school}{candidate.diploma ? ', with diploma' : ', no diploma'}
             </p>
-            <p className="skills">Skills: {candidate.skills}</p>
+            <p className="text-sm text-slate-700">{candidate.skills}</p>
         </div>
     )
 }

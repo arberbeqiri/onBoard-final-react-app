@@ -2,6 +2,9 @@ import { useParams, Link } from 'react-router-dom'
 import Header from '../components/Header'
 import startCandidates from '../data/Candidates'
 
+const sectionStyle = 'grid gap-2 py-6 border-t border-slate-200 sm:grid-cols-4'
+const titleStyle = 'text-sm font-semibold text-slate-500'
+
 function Profile() {
     const { id } = useParams()
 
@@ -13,79 +16,61 @@ function Profile() {
 
     const candidate = candidates.find(c => c.id === Number(id))
 
-    if (!candidate) {
-        return (
-            <div className="app">
-                <Header />
-                <Link to="/board" className="inline-block mb-5 text-sm font-bold text-indigo-600 hover:underline">
+    return (
+        <div className="min-h-screen bg-slate-50">
+            <Header />
+            <main className="max-w-3xl mx-auto px-5 py-8">
+                <Link to="/board" className="inline-block mb-5 text-sm font-medium text-emerald-700 hover:underline">
                     ← Back to the board
                 </Link>
-                <p className="p-4 text-center text-gray-500 bg-white border border-gray-200 rounded-lg">
-                    This candidate does not exist.
-                </p>
-            </div>
-        )
-    }
 
-    const initials = candidate.name.split(' ').map(word => word.charAt(0)).join('')
-    const skills = candidate.skills.split(',')
-
-    return (
-        <div className="app">
-            <Header />
-            <Link to="/board" className="inline-block mb-5 text-sm font-bold text-indigo-600 hover:underline">
-                ← Back to the board
-            </Link>
-
-            <div className="max-w-3xl mx-auto bg-white rounded-2xl shadow-md overflow-hidden">
-                <div className="flex items-center gap-6 p-8 bg-indigo-600 text-white">
-                    <div className="w-20 h-20 flex items-center justify-center bg-white text-indigo-600 text-3xl font-bold rounded-full">
-                        {initials}
-                    </div>
-                    <div>
-                        <h2 className="text-3xl font-bold">{candidate.name}</h2>
-                        <p className="text-indigo-100">Job seeker</p>
-                        <p className="mt-2 text-sm text-indigo-100">
-                            {candidate.email || 'No email added'} · {candidate.phone || 'No phone added'}
-                        </p>
-                    </div>
-                </div>
-
-                <div className="p-8">
-                    <h3 className="mb-3 pb-2 border-b border-gray-200 text-sm font-bold text-indigo-600 uppercase">
-                        About me
-                    </h3>
-                    <p className="mb-6 text-gray-700">
-                        {candidate.about || 'Nothing added yet.'}
+                {!candidate && (
+                    <p className="p-6 text-center text-slate-500 bg-white border border-slate-200 rounded-lg">
+                        This candidate does not exist.
                     </p>
+                )}
 
-                    <h3 className="mb-3 pb-2 border-b border-gray-200 text-sm font-bold text-indigo-600 uppercase">
-                        Education
-                    </h3>
-                    <p className="font-bold">{candidate.school}</p>
-                    <p className={candidate.diploma ? 'mb-6 text-sm text-green-600' : 'mb-6 text-sm text-red-600'}>
-                        {candidate.diploma ? 'Finished with a diploma' : 'No diploma'}
-                    </p>
-
-                    <h3 className="mb-3 pb-2 border-b border-gray-200 text-sm font-bold text-indigo-600 uppercase">
-                        Skills
-                    </h3>
-                    <div className="flex flex-wrap gap-2 mb-6">
-                        {skills.map(skill => (
-                            <span key={skill} className="px-3 py-1 bg-indigo-50 text-indigo-700 text-sm rounded-full">
-                                {skill.trim()}
+                {candidate && (
+                    <div className="px-6 py-8 bg-white border border-slate-200 rounded-lg shadow-sm sm:px-10">
+                        <div className="flex flex-wrap items-start justify-between gap-3 mb-8">
+                            <div>
+                                <h1 className="f text-3xl font-bold text-slate-900">{candidate.name}</h1>
+                                <p className="mt-2 text-sm text-slate-600">{candidate.email || 'No email added'}</p>
+                                <p className="text-sm text-slate-600">{candidate.phone || 'No phone added'}</p>
+                            </div>
+                            <span className="px-3 py-1 bg-slate-100 text-slate-800 text-sm font-medium rounded-full">
+                                Stage: {candidate.column}
                             </span>
-                        ))}
-                    </div>
+                        </div>
 
-                    <h3 className="mb-3 pb-2 border-b border-gray-200 text-sm font-bold text-indigo-600 uppercase">
-                        Application
-                    </h3>
-                    <p>
-                        Stage: <span className="font-bold">{candidate.column}</span>
-                    </p>
-                </div>
-            </div>
+                        <div className={sectionStyle}>
+                            <h2 className={titleStyle}>About me</h2>
+                            <p className="text-slate-800 sm:col-span-3">{candidate.about || 'Nothing added yet.'}</p>
+                        </div>
+
+                        <div className={sectionStyle}>
+                            <h2 className={titleStyle}>Education</h2>
+                            <div className="sm:col-span-3">
+                                <p className="font-semibold text-slate-900">{candidate.school}</p>
+                                <p className="text-sm text-slate-600">
+                                    {candidate.diploma ? 'Finished with a diploma' : 'No diploma'}
+                                </p>
+                            </div>
+                        </div>
+
+                        <div className={sectionStyle}>
+                            <h2 className={titleStyle}>Skills</h2>
+                            <ul className="flex flex-wrap gap-2 sm:col-span-3">
+                                {candidate.skills.split(',').map(skill => (
+                                    <li key={skill} className="px-3 py-1 bg-slate-100 text-slate-800 text-sm rounded-md">
+                                        {skill.trim()}
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                    </div>
+                )}
+            </main>
         </div>
     )
 }
