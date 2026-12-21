@@ -1,60 +1,101 @@
 import { Link } from 'react-router-dom'
 
-const features = [
+const steps = [
     {
-        title: 'For job seekers',
-        text: 'Make a profile like a CV with your school, your diploma and what you know.'
+        title: 'Make a profile',
+        text: 'Job seekers write what school they finished, if they have a diploma, and what they know.'
     },
     {
-        title: 'For companies',
-        text: 'See every candidate and move them from Applied to Interview to Hired.'
+        title: 'Read the CV',
+        text: 'Companies search by name, skill or school and open the CV of anyone they like.'
     },
     {
-        title: 'Always saved',
-        text: 'Everything stays saved in your browser, even after you close the page.'
+        title: 'Move them forward',
+        text: 'Drag a candidate from Applied to Interview to Hired. Everyone sees where they are.'
     }
+]
+
+const example = [
+    { column: 'Applied', color: 'bg-sky-500', name: 'Arta Krasniqi', skills: 'HTML, CSS' },
+    { column: 'Interview', color: 'bg-amber-500', name: 'Elira Berisha', skills: 'Excel' },
+    { column: 'Hired', color: 'bg-emerald-500', name: 'Blerim Hoxha', skills: 'Driving' }
 ]
 
 function Landing() {
     return (
-        <div className="min-h-screen bg-linear-to-br from-blue-100 to-violet-100">
-            <div className="max-w-5xl mx-auto px-5 py-10">
-                <nav className="flex items-center justify-between mb-16">
-                    <p className="text-xl font-bold text-indigo-600">OnBoard</p>
-                    <Link
-                        to="/board"
-                        className="px-4 py-2 bg-white text-indigo-600 text-sm font-bold rounded-lg hover:bg-indigo-50"
-                    >
-                        Open the board
-                    </Link>
-                </nav>
-
-                <div className="max-w-2xl mb-16">
-                    <h1 className="mb-4 text-5xl font-bold text-gray-900">
-                        Find the right people for your company
-                    </h1>
-                    <p className="mb-8 text-lg text-gray-600">
-                        OnBoard is a simple hiring tracker for small companies. People looking
-                        for a job make a profile with their school, diploma and skills.
-                        Companies follow them from Applied to Interview to Hired.
+        <div className="min-h-screen bg-white text-slate-900">
+            <header className="border-b border-slate-200">
+                <div className="max-w-6xl mx-auto px-5 py-3 flex items-center justify-between">
+                    <p className="text-xl font-bold">
+                        On<span className="text-emerald-700">Board</span>
                     </p>
-                    <Link
-                        to="/register"
-                        className="inline-block px-6 py-3 bg-indigo-600 text-white font-bold rounded-lg hover:bg-indigo-700"
-                    >
-                        Get started
-                    </Link>
+                    <div className="flex items-center gap-2 text-sm font-medium">
+                        <Link to="/login" className="px-3 py-2 text-slate-700 hover:underline">
+                            Log in
+                        </Link>
+                        <Link to="/register" className="px-4 py-2 bg-emerald-700 text-white rounded-md hover:bg-emerald-800">
+                            Register
+                        </Link>
+                    </div>
                 </div>
+            </header>
 
-                <div className="grid gap-5 md:grid-cols-3">
-                    {features.map(feature => (
-                        <div key={feature.title} className="p-6 bg-white rounded-2xl shadow-sm">
-                            <h2 className="mb-2 text-lg font-bold">{feature.title}</h2>
-                            <p className="text-gray-600">{feature.text}</p>
+            <main>
+                <section className="max-w-6xl mx-auto px-5 py-16 grid items-center gap-12 lg:grid-cols-2 lg:py-24">
+                    <div>
+                        <h1 className="mb-5 text-4xl font-bold tracking-tight sm:text-5xl">
+                            Hiring for small companies, on one simple board
+                        </h1>
+                        <p className="mb-8 text-lg text-slate-600">
+                            People looking for a job make a profile. Companies read it and
+                            move them from Applied to Interview to Hired.
+                        </p>
+                        <div className="flex flex-wrap gap-3 font-medium">
+                            <Link to="/register" className="px-5 py-3 bg-emerald-700 text-white rounded-md hover:bg-emerald-800">
+                                Make an account
+                            </Link>
+                            <Link to="/board" className="px-5 py-3 border border-slate-300 rounded-md hover:bg-slate-50">
+                                Open the board
+                            </Link>
                         </div>
-                    ))}
-                </div>
-            </div>
+                    </div>
+
+                    <div className="grid grid-cols-3 gap-2 p-3 bg-slate-50 border border-slate-200 rounded-xl">
+                        {example.map(item => (
+                            <div key={item.column} className="min-h-56 p-2 bg-slate-200/60 rounded-lg">
+                                <div className="flex items-center gap-2 p-1 mb-2 text-xs font-semibold">
+                                    <span className={'w-2 h-2 rounded-full ' + item.color}></span>
+                                    {item.column}
+                                </div>
+                                <div className="p-2 bg-white border border-slate-200 rounded-md sm:p-3">
+                                    <p className="text-sm font-semibold">{item.name}</p>
+                                    <p className="text-xs text-slate-500">{item.skills}</p>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </section>
+
+                <section className="bg-slate-50 border-t border-slate-200">
+                    <div className="max-w-6xl mx-auto px-5 py-16">
+                        <h2 className="mb-8 text-2xl font-bold">How it works</h2>
+                        <div className="grid gap-8 md:grid-cols-3">
+                            {steps.map(step => (
+                                <div key={step.title}>
+                                    <h3 className="mb-2 text-lg font-semibold">{step.title}</h3>
+                                    <p className="text-slate-600">{step.text}</p>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+            </main>
+
+            <footer className="border-t border-slate-200">
+                <p className="max-w-6xl mx-auto px-5 py-6 text-sm text-slate-500">
+                    OnBoard, a school project.
+                </p>
+            </footer>
         </div>
     )
 }

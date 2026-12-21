@@ -47,41 +47,54 @@ function Register() {
     }
 
     return (
-        <div className="min-h-screen flex items-center justify-center p-5 bg-linear-to-br from-blue-100 to-violet-100">
+        <div className="min-h-screen flex flex-col items-center justify-center gap-6 p-5 bg-slate-50">
+            <div className="w-full max-w-sm">
+                <Link
+                    to="/"
+                    className="inline-block px-3 py-2 bg-white border border-slate-300 rounded-md text-sm font-medium text-slate-700 hover:bg-slate-100"
+                >
+                    ← Go back
+                </Link>
+            </div>
+
+            <Link to="/" className="text-2xl font-bold text-slate-900">
+                On<span className="text-emerald-700">Board</span>
+            </Link>
+
             <form
                 onSubmit={handleSubmit}
-                className="w-full max-w-sm flex flex-col gap-4 p-8 bg-white rounded-2xl shadow-md"
+                className="w-full max-w-sm flex flex-col gap-4 p-8 bg-white border border-slate-200 rounded-lg shadow-sm"
             >
-                <h1 className="text-2xl font-bold">Make an account</h1>
+                <h1 className="text-xl font-bold text-slate-900">Make an account</h1>
 
-                <label className="flex flex-col gap-1 text-sm font-bold">
+                <label className="flex flex-col gap-1 text-sm font-medium text-slate-700">
                     Email
                     <input
                         type="email"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="name@example.com"
-                        className="p-3 border border-gray-200 rounded-lg font-normal"
+                        className="px-3 py-2 border border-slate-300 rounded-md font-normal text-slate-900"
                     />
                 </label>
 
-                <label className="flex flex-col gap-1 text-sm font-bold">
+                <label className="flex flex-col gap-1 text-sm font-medium text-slate-700">
                     Password
                     <input
                         type="password"
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
                         placeholder="At least 6 characters"
-                        className="p-3 border border-gray-200 rounded-lg font-normal"
+                        className="px-3 py-2 border border-slate-300 rounded-md font-normal text-slate-900"
                     />
                 </label>
 
-                <label className="flex flex-col gap-1 text-sm font-bold">
+                <label className="flex flex-col gap-1 text-sm font-medium text-slate-700">
                     I am a
                     <select
                         value={userRole}
                         onChange={(e) => setUserRole(e.target.value)}
-                        className="p-3 border border-gray-200 rounded-lg font-normal"
+                        className="px-3 py-2 border border-slate-300 rounded-md font-normal text-slate-900"
                     >
                         <option value="Job seeker">Job seeker</option>
                         <option value="Company">Company</option>
@@ -92,19 +105,19 @@ function Register() {
 
                 <button
                     type="submit"
-                    className="p-3 bg-indigo-600 text-white font-bold rounded-lg cursor-pointer hover:bg-indigo-700"
+                    className="px-4 py-2 bg-emerald-700 text-white text-sm font-medium rounded-md cursor-pointer hover:bg-emerald-800"
                 >
                     Register
                 </button>
 
-                <p className="text-sm text-gray-500">
+                <p className="text-sm text-slate-500">
                     Already have an account?{' '}
-                    <Link to="/login" className="font-bold text-indigo-600 hover:underline">
+                    <Link to="/login" className="font-medium text-emerald-700 hover:underline">
                         Log in
                     </Link>
                 </p>
 
-                <p className="text-xs text-gray-500">
+                <p className="text-xs text-slate-500">
                     This is a school project. Please don't use a real password.
                 </p>
             </form>
