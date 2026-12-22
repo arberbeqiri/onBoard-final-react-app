@@ -4,6 +4,7 @@ import Header from '../components/Header'
 import Board from '../components/Board'
 import SignupForm from '../components/SignupForm'
 import SearchBar from '../components/SearchBar'
+import Stats from '../components/Stats'
 import startCandidates from '../data/Candidates'
 
 const reducer = (candidates, action) => {
@@ -77,6 +78,8 @@ function Home() {
                         ? 'Drag a card to move someone to the next step. Click it to read the CV.'
                         : 'Click a card to read the CV. Only companies can move candidates.'}
                 </p>
+
+                <Stats candidates={candidates} />
 
                 <SearchBar
                     search={search}
