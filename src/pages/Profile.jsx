@@ -1,4 +1,6 @@
-import { useParams, Link } from 'react-router-dom'
+import { useContext } from 'react'
+import { useParams, useNavigate, Link } from 'react-router-dom'
+import { RoleContext } from '../context/RoleContext'
 import Header from '../components/Header'
 import startCandidates from '../data/Candidates'
 
@@ -7,6 +9,8 @@ const titleStyle = 'text-sm font-semibold text-slate-500'
 
 function Profile() {
     const { id } = useParams()
+    const { role } = useContext(RoleContext)
+    const navigate = useNavigate()
 
     let candidates = startCandidates
     const saved = localStorage.getItem('candidates')
@@ -15,6 +19,16 @@ function Profile() {
     }
 
     const candidate = candidates.find(c => c.id === Number(id))
+
+    const deleteCandidate = () => {
+        if (!window.confirm('Delete ' + candidate.name + '? This cannot be undone.')) {
+            return
+        }
+
+        const newList = candidates.filter(c => c.id !== candidate.id)
+        localStorage.setItem('candidates', JSON.stringify(newList))
+        navigate('/board')
+    }
 
     return (
         <div className="min-h-screen bg-slate-50">
@@ -34,7 +48,7 @@ function Profile() {
                     <div className="px-6 py-8 bg-white border border-slate-200 rounded-lg shadow-sm sm:px-10">
                         <div className="flex flex-wrap items-start justify-between gap-3 mb-8">
                             <div>
-                                <h1 className="f text-3xl font-bold text-slate-900">{candidate.name}</h1>
+                                <h1 className="text-3xl font-bold text-slate-900">{candidate.name}</h1>
                                 <p className="mt-2 text-sm text-slate-600">{candidate.email || 'No email added'}</p>
                                 <p className="text-sm text-slate-600">{candidate.phone || 'No phone added'}</p>
                             </div>
@@ -68,6 +82,17 @@ function Profile() {
                                 ))}
                             </ul>
                         </div>
+
+                        {role === 'Company' && (
+                            <div className="pt-6 border-t border-slate-200">
+                                <button
+                                    onClick={deleteCandidate}
+                                    className="px-4 py-2 border border-red-300 text-red-700 text-sm font-medium rounded-md cursor-pointer hover:bg-red-50"
+                                >
+                                    Delete candidate
+                                </button>
+                            </div>
+                        )}
                     </div>
                 )}
             </main>
