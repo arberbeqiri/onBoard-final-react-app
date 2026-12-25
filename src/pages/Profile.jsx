@@ -1,7 +1,8 @@
-import { useContext } from 'react'
+import { useContext, useState } from 'react'
 import { useParams, useNavigate, Link } from 'react-router-dom'
 import { RoleContext } from '../context/RoleContext'
 import Header from '../components/Header'
+import EditForm from '../components/EditForm'
 import startCandidates from '../data/Candidates'
 
 const sectionStyle = 'grid gap-2 py-6 border-t border-slate-200 sm:grid-cols-4'
@@ -11,6 +12,7 @@ function Profile() {
     const { id } = useParams()
     const { role } = useContext(RoleContext)
     const navigate = useNavigate()
+    const [editing, setEditing] = useState(false)
 
     let candidates = startCandidates
     const saved = localStorage.getItem('candidates')
@@ -30,6 +32,12 @@ function Profile() {
         navigate('/board')
     }
 
+    const saveCandidate = (changed) => {
+        const newList = candidates.map(c => c.id === changed.id ? changed : c)
+        localStorage.setItem('candidates', JSON.stringify(newList))
+        setEditing(false)
+    }
+
     return (
         <div className="min-h-screen bg-slate-50">
             <Header />
@@ -44,7 +52,15 @@ function Profile() {
                     </p>
                 )}
 
-                {candidate && (
+                {candidate && editing && (
+                    <EditForm
+                        candidate={candidate}
+                        onSave={saveCandidate}
+                        onCancel={() => setEditing(false)}
+                    />
+                )}
+
+                {candidate && !editing && (
                     <div className="px-6 py-8 bg-white border border-slate-200 rounded-lg shadow-sm sm:px-10">
                         <div className="flex flex-wrap items-start justify-between gap-3 mb-8">
                             <div>
@@ -84,7 +100,13 @@ function Profile() {
                         </div>
 
                         {role === 'Company' && (
-                            <div className="pt-6 border-t border-slate-200">
+                            <div className="flex flex-wrap gap-3 pt-6 border-t border-slate-200">
+                                <button
+                                    onClick={() => setEditing(true)}
+                                    className="px-4 py-2 border border-slate-300 text-slate-700 text-sm font-medium rounded-md cursor-pointer hover:bg-slate-100"
+                                >
+                                    Edit candidate
+                                </button>
                                 <button
                                     onClick={deleteCandidate}
                                     className="px-4 py-2 border border-red-300 text-red-700 text-sm font-medium rounded-md cursor-pointer hover:bg-red-50"
