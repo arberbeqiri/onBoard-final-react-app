@@ -26,7 +26,7 @@ function Column({ title, candidates, onMove }) {
 
             <div className="flex flex-col gap-2">
                 {candidates.map(candidate => (
-                    <CandidateCard key={candidate.id} candidate={candidate} />
+                    <CandidateCard key={candidate.id} candidate={candidate} onMove={onMove} />
                 ))}
             </div>
         </div>
