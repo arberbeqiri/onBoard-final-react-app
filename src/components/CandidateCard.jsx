@@ -1,6 +1,7 @@
 import { useContext } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { RoleContext } from '../context/RoleContext'
+import Avatar from './Avatar'
 
 function CandidateCard({ candidate, onMove }) {
     const { role } = useContext(RoleContext)
@@ -10,18 +11,30 @@ function CandidateCard({ candidate, onMove }) {
     return (
         <div
             className={
-                'p-4 bg-white border border-slate-200 rounded-md hover:border-slate-400 hover:shadow-sm ' +
+                'p-4 bg-white rounded-xl shadow-sm transition hover:-translate-y-0.5 hover:shadow-md ' +
                 (canDrag ? 'cursor-grab' : 'cursor-pointer')
             }
             draggable={canDrag}
             onDragStart={(e) => e.dataTransfer.setData('text', candidate.id)}
             onClick={() => navigate('/candidate/' + candidate.id)}
         >
-            <h3 className="font-semibold text-slate-900">{candidate.name}</h3>
-            <p className="mb-3 text-sm text-slate-500">
-                {candidate.school}{candidate.diploma ? ', with diploma' : ', no diploma'}
-            </p>
-            <p className="text-sm text-slate-700">{candidate.skills}</p>
+            <div className="flex items-center gap-3 mb-3">
+                <Avatar name={candidate.name} column={candidate.column} />
+                <div>
+                    <h3 className="font-semibold text-slate-900">{candidate.name}</h3>
+                    <p className="text-sm text-slate-500">
+                        {candidate.school}{candidate.diploma ? ', with diploma' : ', no diploma'}
+                    </p>
+                </div>
+            </div>
+
+            <div className="flex flex-wrap gap-1.5">
+                {candidate.skills.split(',').map(skill => (
+                    <span key={skill} className="px-2 py-0.5 bg-slate-100 text-slate-700 text-sm rounded-md">
+                        {skill.trim()}
+                    </span>
+                ))}
+            </div>
 
             {canDrag && (
                 <label

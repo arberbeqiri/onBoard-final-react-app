@@ -9,11 +9,11 @@ function Stats({ candidates }) {
     ]
 
     return (
-        <div className="grid grid-cols-3 gap-3 mb-6">
+        <div className="flex gap-8 sm:gap-12">
             {stats.map(stat => (
-                <div key={stat.title} className="p-4 bg-white border border-slate-200 rounded-lg">
-                    <p className="text-sm text-slate-500">{stat.title}</p>
-                    <p className="mt-1 text-2xl font-bold text-slate-900">{stat.number}</p>
+                <div key={stat.title}>
+                    <p className="font-display text-4xl font-bold text-amber-300">{stat.number}</p>
+                    <p className="text-sm text-emerald-100">{stat.title}</p>
                 </div>
             ))}
         </div>

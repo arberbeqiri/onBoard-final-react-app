@@ -1,5 +1,11 @@
 import CandidateCard from './CandidateCard'
 
+const boxColors = {
+    Applied: 'bg-sky-100',
+    Interview: 'bg-amber-100',
+    Hired: 'bg-emerald-100'
+}
+
 const dotColors = {
     Applied: 'bg-sky-500',
     Interview: 'bg-amber-500',
@@ -14,21 +20,27 @@ function Column({ title, candidates, onMove }) {
 
     return (
         <div
-            className="p-3 bg-slate-200/60 rounded-lg md:min-h-96"
+            className={'p-3 rounded-2xl md:min-h-96 ' + boxColors[title]}
             onDragOver={(e) => e.preventDefault()}
             onDrop={handleDrop}
         >
-            <div className="flex items-center gap-2 px-1 mb-3">
-                <span className={'w-2 h-2 rounded-full ' + dotColors[title]}></span>
-                <h2 className="text-sm font-semibold text-slate-900">{title}</h2>
-                <span className="ml-auto text-sm text-slate-500">{candidates.length}</span>
+            <div className="flex items-center gap-2 px-2 pt-1 mb-3">
+                <span className={'w-2.5 h-2.5 rounded-full ' + dotColors[title]}></span>
+                <h2 className="font-display text-lg font-bold text-slate-900">{title}</h2>
+                <span className="ml-auto px-2.5 py-0.5 bg-white rounded-full text-sm font-semibold text-slate-700">
+                    {candidates.length}
+                </span>
             </div>
 
-            <div className="flex flex-col gap-2">
+            <div className="flex flex-col gap-3">
                 {candidates.map(candidate => (
                     <CandidateCard key={candidate.id} candidate={candidate} onMove={onMove} />
                 ))}
             </div>
+
+            {candidates.length === 0 && (
+                <p className="px-2 py-6 text-center text-sm text-slate-600">No one here yet.</p>
+            )}
         </div>
     )
 }

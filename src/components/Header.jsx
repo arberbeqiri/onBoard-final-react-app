@@ -6,20 +6,20 @@ function Header() {
     const { user, logout } = useContext(RoleContext)
 
     return (
-        <header className="bg-white border-b border-slate-200">
-            <div className="max-w-6xl mx-auto px-5 py-3 flex items-center justify-between">
-                <Link to="/" className="text-xl font-bold text-slate-900">
-                    On<span className="text-emerald-700">Board</span>
+        <header className="bg-emerald-950 text-white">
+            <div className="max-w-6xl mx-auto px-5 py-4 flex items-center justify-between">
+                <Link to="/" className="font-display text-2xl font-bold">
+                    On<span className="text-amber-300">Board</span>
                 </Link>
 
                 <div className="flex items-center gap-4 text-sm">
                     <div className="hidden text-right sm:block">
-                        <p className="font-medium text-slate-900">{user.email}</p>
-                        <p className="text-slate-500">{user.role}</p>
+                        <p className="font-medium">{user.email}</p>
+                        <p className="text-emerald-200">{user.role}</p>
                     </div>
                     <button
                         onClick={logout}
-                        className="px-3 py-2 border border-slate-300 rounded-md font-medium text-slate-700 cursor-pointer hover:bg-slate-100"
+                        className="px-4 py-2 border border-emerald-700 rounded-full font-medium cursor-pointer hover:bg-emerald-900"
                     >
                         Log out
                     </button>
