@@ -5,7 +5,7 @@ import Login from './pages/Login'
 import Home from './pages/Home'
 import Profile from './pages/Profile'
 import ProtectedPage from './components/ProtectedPage'
-import RoleProvider from './context/RoleContext'
+import RoleProvider from './context/RoleProvider'
 
 function App() {
   return (
