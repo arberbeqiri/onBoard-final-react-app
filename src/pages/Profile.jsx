@@ -1,10 +1,11 @@
-import { useContext, useState } from 'react'
+import { useContext, useEffect, useState } from 'react'
 import { useParams, useNavigate, Link } from 'react-router-dom'
 import { RoleContext } from '../context/RoleContext'
 import Header from '../components/Header'
 import EditForm from '../components/EditForm'
 import Avatar from '../components/Avatar'
-import startCandidates from '../data/Candidates'
+import InterviewForm from '../components/InterviewForm'
+import { url, readAnswer, showDate } from '../data/api'
 
 const sectionStyle = 'grid gap-2 py-6 border-t border-slate-200 sm:grid-cols-4'
 const titleStyle = 'text-sm font-semibold text-slate-500'
@@ -20,29 +21,50 @@ function Profile() {
     const { role } = useContext(RoleContext)
     const navigate = useNavigate()
     const [editing, setEditing] = useState(false)
+    const [candidate, setCandidate] = useState(null)
+    const [message, setMessage] = useState('Loading...')
 
-    let candidates = startCandidates
-    const saved = localStorage.getItem('candidates')
-    if (saved) {
-        candidates = JSON.parse(saved)
-    }
-
-    const candidate = candidates.find(c => c.id === Number(id))
+    useEffect(() => {
+        fetch(url + '/' + id)
+            .then(readAnswer)
+            .then(data => setCandidate(data))
+            .catch(() => setMessage('This candidate does not exist, or the server is off.'))
+    }, [id])
 
     const deleteCandidate = () => {
         if (!window.confirm('Delete ' + candidate.name + '? This cannot be undone.')) {
             return
         }
 
-        const newList = candidates.filter(c => c.id !== candidate.id)
-        localStorage.setItem('candidates', JSON.stringify(newList))
-        navigate('/board')
+        fetch(url + '/' + candidate.id, { method: 'DELETE' })
+            .then(readAnswer)
+            .then(() => navigate('/board'))
+            .catch(() => window.alert('Not deleted. Is the server on?'))
     }
 
     const saveCandidate = (changed) => {
-        const newList = candidates.map(c => c.id === changed.id ? changed : c)
-        localStorage.setItem('candidates', JSON.stringify(newList))
-        setEditing(false)
+        fetch(url + '/' + changed.id, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(changed)
+        })
+            .then(readAnswer)
+            .then(data => {
+                setCandidate(data)
+                setEditing(false)
+            })
+            .catch(() => window.alert('Not saved. Is the server on?'))
+    }
+
+    const saveDate = (date) => {
+        fetch(url + '/' + candidate.id, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ interviewDate: date })
+        })
+            .then(readAnswer)
+            .then(data => setCandidate(data))
+            .catch(() => window.alert('Not saved. Is the server on?'))
     }
 
     return (
@@ -55,7 +77,7 @@ function Profile() {
 
                 {!candidate && (
                     <p className="p-6 text-center text-slate-500 bg-white border border-slate-200 rounded-lg">
-                        This candidate does not exist.
+                        {message}
                     </p>
                 )}
 
@@ -86,6 +108,30 @@ function Profile() {
                                 <h2 className={titleStyle}>About me</h2>
                                 <p className="text-slate-800 sm:col-span-3">{candidate.about || 'Nothing added yet.'}</p>
                             </div>
+
+                            {candidate.job && (
+                                <div className={sectionStyle}>
+                                    <h2 className={titleStyle}>Applied for</h2>
+                                    <p className="font-semibold text-slate-900 sm:col-span-3">{candidate.job}</p>
+                                </div>
+                            )}
+
+                            {candidate.column === 'Interview' && (
+                                <div className={sectionStyle}>
+                                    <h2 className={titleStyle}>Interview</h2>
+                                    <div className="sm:col-span-3">
+                                        <p className="font-semibold text-slate-900">
+                                            {candidate.interviewDate ? showDate(candidate.interviewDate) : 'No date yet'}
+                                        </p>
+                                        {role === 'Company' && (
+                                            <InterviewForm
+                                                startDate={candidate.interviewDate || ''}
+                                                onSave={saveDate}
+                                            />
+                                        )}
+                                    </div>
+                                </div>
+                            )}
 
                             <div className={sectionStyle}>
                                 <h2 className={titleStyle}>Education</h2>

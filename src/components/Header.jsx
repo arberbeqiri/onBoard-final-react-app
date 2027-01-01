@@ -13,6 +13,8 @@ function Header() {
                 </Link>
 
                 <div className="flex items-center gap-4 text-sm">
+                    <Link to="/board" className="font-semibold hover:underline">Board</Link>
+                    <Link to="/jobs" className="font-semibold hover:underline">Jobs</Link>
                     <div className="hidden text-right sm:block">
                         <p className="font-medium">{user.email}</p>
                         <p className="text-emerald-200">{user.role}</p>

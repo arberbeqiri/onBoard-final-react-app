@@ -1,9 +1,10 @@
+import { useState } from 'react'
 import CandidateCard from './CandidateCard'
 
 const boxColors = {
-    Applied: 'bg-sky-100',
-    Interview: 'bg-amber-100',
-    Hired: 'bg-emerald-100'
+    Applied: 'bg-sky-100 ring-sky-500',
+    Interview: 'bg-amber-100 ring-amber-500',
+    Hired: 'bg-emerald-100 ring-emerald-500'
 }
 
 const dotColors = {
@@ -13,15 +14,30 @@ const dotColors = {
 }
 
 function Column({ title, candidates, onMove }) {
+    const [isOver, setIsOver] = useState(false)
+
+    const handleDragOver = (e) => {
+        e.preventDefault()
+        setIsOver(true)
+    }
+
+    const handleDragLeave = (e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) {
+            setIsOver(false)
+        }
+    }
+
     const handleDrop = (e) => {
         const id = Number(e.dataTransfer.getData('text'))
+        setIsOver(false)
         onMove(id, title)
     }
 
     return (
         <div
-            className={'p-3 rounded-2xl md:min-h-96 ' + boxColors[title]}
-            onDragOver={(e) => e.preventDefault()}
+            className={'p-3 rounded-2xl md:min-h-96 ' + boxColors[title] + (isOver ? ' ring-4' : '')}
+            onDragOver={handleDragOver}
+            onDragLeave={handleDragLeave}
             onDrop={handleDrop}
         >
             <div className="flex items-center gap-2 px-2 pt-1 mb-3">
